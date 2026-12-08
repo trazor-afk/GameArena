@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameArena — Презентация</title>
+  <style>
+    :root { --bg:#0b0f1a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --primary:#6366f1; --accent:#22d3ee; --success:#10b981; }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh;}
+    .deck{position:relative;width:100%;height:100vh;}
+    .slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:40px;text-align:center;}
+    .slide.active{display:flex;animation:fadeIn .5s;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+    .slide .inner{max-width:960px;}
+    .slide h1{font-size:clamp(32px,6vw,64px);margin-bottom:16px;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .slide h2{font-size:clamp(22px,4vw,38px);margin-bottom:16px;}
+    .slide p{color:var(--muted);font-size:clamp(14px,2vw,19px);line-height:1.6;margin-bottom:10px;}
+    .slide ul{list-style:none;padding:0;margin:16px 0;}
+    .slide li{padding:6px 0;font-size:17px;}
+    .slide li::before{content:"▸ ";color:var(--accent);}
+    .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(99,102,241,.2);color:var(--primary);font-size:13px;margin-bottom:20px;}
+    .controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:10;}
+    .controls button{background:var(--card);border:1px solid #1f2937;color:var(--text);padding:10px 18px;border-radius:10px;cursor:pointer;font-size:14px;transition:transform .15s;}
+    .controls button:hover{transform:translateY(-2px);}
+    .counter{position:fixed;top:20px;right:20px;color:var(--muted);font-size:14px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:20px;}
+    .card{background:var(--card);border:1px solid #1f2937;border-radius:14px;padding:16px;}
+    .card .icon{font-size:28px;margin-bottom:6px;}
+    .card p{font-size:14px;margin:0;}
+    .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(34,211,238,.15);color:var(--accent);font-size:12px;margin:4px;}
+  </style>
+</head>
+<body>
+  <div class="counter" id="counter">1 / 13</div>
+  <div class="deck" id="deck">
+    <div class="slide active">
+      <div class="inner">
+        <span class="badge">Презентация проекта</span>
+        <h1>GameArena</h1>
+        <p>Игровой портал: турниры, новости, кланы, стримы, достижения и сообщество геймеров.</p>
+        <p style="color:var(--primary);margin-top:16px;">Тёмная/светлая тема · 3 языка · Защита аккаунтов · Админ-панель</p>
+        <div style="margin-top:20px;">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Без зависимостей</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Цель проекта</h2>
+        <ul>
+          <li>Создать полноценный игровой портал с современным UI</li>
+          <li>Турниры по 5 играм с командами и статистикой</li>
+          <li>Новости с категориями, картинками и сворачиванием</li>
+          <li>Система достижений (13 бейджей)</li>
+          <li>Режим модератора с контролем доступа</li>
+          <li>Защита от типовых угроз</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Технологии</h2>
+        <div class="grid">
+          <div class="card"><div class="icon">🌐</div><p><strong>HTML5</strong><br/>Семантическая разметка</p></div>
+          <div class="card"><div class="icon">🎨</div><p><strong>CSS3</strong><br/>Переменные, анимации, адаптив</p></div>
+          <div class="card"><div class="icon">⚡</div><p><strong>JavaScript ES6+</strong><br/>Без фреймворков</p></div>
+          <div class="card"><div class="icon">🔐</div><p><strong>Web Crypto API</strong><br/>SHA-256 хэширование</p></div>
+          <div class="card"><div class="icon">💾</div><p><strong>localStorage</strong><br/>Хранение данных и сессий</p></div>
+          <div class="card"><div class="icon">🖼️</div><p><strong>SVG data URI</strong><br/>Картинки без интернета</p></div>
+        </div>
+        <p style="margin-top:16px;">Всё работает офлайн — без npm, серверов и внешних зависимостей.</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Темы оформления</h2>
+        <p>Переключение тёмной/светлой темы в один клик.</p>
+        <ul>
+          <li>CSS-переменные для всех цветов</li>
+          <li>Сохранение выбора в localStorage</li>
+          <li>Плавный переход (transition 0.3s)</li>
+          <li>Адаптивная вёрстка (mobile-first)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Многоязычность</h2>
+        <p>Интерфейс на трёх языках: русский, английский, казахский.</p>
+        <ul>
+          <li>Словарь переводов в i18n.js</li>
+          <li>Переключатель языка в шапке сайта</li>
+          <li>Сохранение выбора в localStorage</li>
+          <li>Обновление всех текстов без перезагрузки</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Режим модератора</h2>
+        <ul>
+          <li>Создатель портала — первый модератор (логин: creator)</li>
+          <li>Обычные игроки регистрируются как user</li>
+          <li>Только модератор может выдавать права другим</li>
+          <li>Снимать права и удалять пользователей — только создатель</li>
+          <li>Панель модератора скрыта для не-модераторов</li>
+          <li>Управление новостями, пользователями, журнал безопасности</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Турниры</h2>
+        <p>5 игр: CS2, Dota 2, Valorant, PUBG, League of Legends.</p>
+        <div class="grid">
+          <div class="card"><div class="icon">🏆</div><p><strong>Статусы</strong><br/>Предстоящие, LIVE, завершённые</p></div>
+          <div class="card"><div class="icon">👥</div><p><strong>Команды</strong><br/>Участники каждого турнира</p></div>
+          <div class="card"><div class="icon">📊</div><p><strong>Статистика</strong><br/>Победы, поражения, рейтинг</p></div>
+          <div class="card"><div class="icon">🔔</div><p><strong>Действия</strong><br/>Уведомить / Смотреть стрим</p></div>
+        </div>
+        <p style="margin-top:16px;">Завершённые турниры показывают победителя и счёт.</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Новости</h2>
+        <ul>
+          <li>26 подробных новостей по играм и командам</li>
+          <li>Фильтр по категориям (CS2, Dota 2, Valorant, PUBG, LoL, Общее)</li>
+          <li>Картинки-баннеры (SVG data URI, работают офлайн)</li>
+          <li>Сворачивание: превью + «Читать далее» / «Свернуть»</li>
+          <li>Модераторы могут добавлять новости в выбранную категорию</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Достижения</h2>
+        <p>13 бейджей, разблокируемых за действия:</p>
+        <div class="grid">
+          <div class="card"><div class="icon">🎮</div><p>Новичок, Кликер, Маньяк кликов</p></div>
+          <div class="card"><div class="icon">🏆</div><p>Боец, Ветеран турниров</p></div>
+          <div class="card"><div class="icon">📺</div><p>Зритель, Фанат, 100 минут</p></div>
+          <div class="card"><div class="icon">⚔️</div><p>Клановец, Социальный</p></div>
+          <div class="card"><div class="icon">🌙</div><p>Ночной геймер</p></div>
+          <div class="card"><div class="icon">🏅</div><p>Коллекционер, Модератор</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Игровая зона</h2>
+        <p>Доступна только авторизованным игрокам.</p>
+        <ul>
+          <li>Кликер с сохранением рекорда в localStorage</li>
+          <li>Приветствие игрока по никнейму</li>
+          <li>Счётчик очков и кнопка сброса</li>
+          <li>Достижения за набор очков</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Защита портала</h2>
+        <ul>
+          <li>Content Security Policy (CSP) через meta-тег</li>
+          <li>Санитизация ввода (escapeHtml) — защита от XSS</li>
+          <li>Хэширование паролей (SHA-256 через Web Crypto)</li>
+          <li>Защита от брутфорса (блокировка на 30 сек после 5 попыток)</li>
+          <li>Валидация email, пароля, никнейма</li>
+          <li>X-Content-Type-Options, Referrer-Policy, Permissions-Policy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="inner">
+        <h2>Итог</h2>
+        <p>Проект готов к демонстрации и дальнейшему развитию.</p>
+        <p style="color:var(--accent);margin-top:12px;">Данные хранятся в localStorage браузера (демо-режим).</p>
+        <p style="margin-top:8px;">Учётные данные создателя: логин <strong>creator</strong> / пароль <strong>Creator#2026</strong></p>
+        <p style="margin-top:24px;">Спасибо за внимание!</p>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button onclick="prev()">◀ Назад</button>
+    <button onclick="next()">Вперёд ▶</button>
+  </div>
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let idx = 0;
+    function show(i){ slides[idx].classList.remove("active"); idx=(i+slides.length)%slides.length; slides[idx].classList.add("active"); document.getElementById("counter").textContent=(idx+1)+" / "+slides.length; }
+    function next(){ show(idx+1); }
+    function prev(){ show(idx-1); }
+    document.addEventListener("keydown", e=>{ if(e.key==="ArrowRight"||e.key===" ") next(); if(e.key==="ArrowLeft") prev(); });
+  </script>
+</body>
+</html>

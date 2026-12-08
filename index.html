@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameArena — игровой портал</title>
+  <meta name="description" content="Игровой портал: турниры, новости, кланы, стримы. Тёмная/светлая тема, 3 языка, защита." />
+  <!-- Security headers (client-side) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" data-i18n="brand">NovaSite</div>
+      <nav class="main-nav" id="mainNav"></nav>
+      <div class="controls">
+        <select id="langSelect" class="lang-btn" aria-label="Language">
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+          <option value="kz">KZ</option>
+        </select>
+        <button id="themeToggle" class="toggle-btn" aria-label="Toggle theme">🌙</button>
+        <div id="authArea"></div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn toggle-btn">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu"></div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <span class="badge reveal" data-i18n="hero.badge">v1.0 — безопасный релиз</span>
+        <h1 class="reveal" data-i18n="hero.title">Современный сайт с защитой и админ-панелью</h1>
+        <p class="reveal" data-i18n="hero.subtitle">Тёмная и светлая тема, три языка, система ролей и безопасность из коробки.</p>
+        <div class="hero-actions reveal">
+          <button class="btn ripple play" onclick="handlePlay()" data-i18n="hero.cta1">Играть</button>
+          <a class="btn secondary ripple" href="#features" data-i18n="hero.cta2">Узнать больше</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="features.title">Возможности</h2>
+        <p class="section-sub reveal" data-i18n="hero.subtitle"></p>
+        <div class="grid grid-3">
+          <div class="card reveal" style="cursor:pointer;" onclick="showSection('tournaments')"><div class="icon">🏆</div><h3 data-i18n="features.t1">Турниры</h3><p data-i18n="features.d1">Участвуйте в соревнованиях и поднимайтесь в рейтинге.</p></div>
+          <div class="card reveal" style="cursor:pointer;" onclick="showSection('news')"><div class="icon">📰</div><h3 data-i18n="features.t2">Новости игр</h3><p data-i18n="features.d2">Свежие релизы, патчи и обзоры.</p></div>
+          <div class="card reveal" style="cursor:pointer;" onclick="showSection('clans')"><div class="icon">⚔️</div><h3 data-i18n="features.t3">Кланы и команды</h3><p data-i18n="features.d3">Создавайте кланы, приглашайте друзей.</p></div>
+          <div class="card reveal" style="cursor:pointer;" onclick="showSection('streams')"><div class="icon">📡</div><h3 data-i18n="features.t4">Стримы</h3><p data-i18n="features.d4">Смотрите и ведите прямые трансляции.</p></div>
+          <div class="card reveal" style="cursor:pointer;" onclick="showSection('achievements')"><div class="icon">🎯</div><h3 data-i18n="features.t5">Достижения</h3><p data-i18n="features.d5">Зарабатывайте бейджи и трофеи.</p></div>
+          <div class="card reveal" style="cursor:pointer;" onclick="showSection('community')"><div class="icon">👥</div><h3 data-i18n="features.t6">Сообщество</h3><p data-i18n="features.d6">Форум, чаты и обсуждения.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tournaments -->
+    <section id="tournaments" class="section-block">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="sections.tournamentsTitle">Турниры</h2>
+        <p class="section-sub reveal" data-i18n="sections.tournamentsSub">Участвуйте в соревнованиях и поднимайтесь в рейтинге.</p>
+        <div id="gameTabs" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;"></div>
+        <div id="tournamentFilters" style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;"></div>
+        <h3 style="margin:16px 0 8px;" data-i18n="sections.tournamentsListTitle">Турниры</h3>
+        <div id="tournamentsList" class="grid grid-3"></div>
+        <h3 style="margin:24px 0 8px;" data-i18n="sections.teamsTitle">Команды и статистика</h3>
+        <div class="table-wrap"><table id="teamsTable"><thead><tr>
+          <th data-i18n="sections.teamName">Команда</th>
+          <th data-i18n="sections.teamRegion">Регион</th>
+          <th data-i18n="sections.teamWins">Победы</th>
+          <th data-i18n="sections.teamLosses">Поражения</th>
+          <th data-i18n="sections.teamRating">Рейтинг</th>
+        </tr></thead><tbody id="teamsBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="news" class="section-block">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="sections.newsTitle">Новости игр</h2>
+        <p class="section-sub reveal" data-i18n="sections.newsSub">Свежие релизы, патчи и обзоры.</p>
+        <div id="newsFilters" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;"></div>
+        <div id="newsList" class="posts"></div>
+        <div id="newsAdminForm" style="margin-top:16px;display:none;">
+          <div style="display:flex;gap:8px;">
+            <input id="newsInput" data-i18n-placeholder="admin.postPlaceholder" placeholder="Текст новости..." style="flex:1;" />
+            <button class="btn" id="newsAddBtn" data-i18n="admin.addPost">Добавить новость</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clans -->
+    <section id="clans" class="section-block">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="sections.clansTitle">Кланы и команды</h2>
+        <p class="section-sub reveal" data-i18n="sections.clansSub">Создавайте кланы, приглашайте друзей.</p>
+        <div id="clansList" class="grid grid-3"></div>
+        <div style="text-align:center;margin-top:16px;">
+          <button class="btn ripple" id="createClanBtn" data-i18n="sections.createClan">Создать клан</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Streams -->
+    <section id="streams" class="section-block">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="sections.streamsTitle">Стримы</h2>
+        <p class="section-sub reveal" data-i18n="sections.streamsSub">Смотрите и ведите прямые трансляции.</p>
+        <div id="streamsList" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="section-block">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="sections.achievementsTitle">Достижения</h2>
+        <p class="section-sub reveal" data-i18n="sections.achievementsSub">Зарабатывайте бейджи и трофеи.</p>
+        <div id="achievementsList" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="section-block">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="community.title">Сообщество</h2>
+        <p class="section-sub reveal" data-i18n="community.desc">Зарегистрируйтесь, чтобы стать частью сообщества.</p>
+        <div class="stats reveal">
+          <div class="stat"><div class="num" id="communityUsers">0</div><div class="lbl" data-i18n="community.users">Пользователей</div></div>
+          <div class="stat"><div class="num" id="communityAdmins">0</div><div class="lbl" data-i18n="community.admins">Администраторов</div></div>
+        </div>
+        <div style="text-align:center;margin-top:24px;">
+          <button class="btn ripple" onclick="openAuth('register')" data-i18n="nav.register">Регистрация</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Play zone -->
+    <section id="play" class="section-block">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="play.title">Игровая зона</h2>
+        <p class="section-sub reveal" data-i18n="play.desc">Доступно только авторизованным игрокам.</p>
+        <div id="playZone"></div>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section id="admin" class="section-block">
+      <div class="container">
+        <div id="adminPanel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span data-i18n="footer">© 2026 NovaSite. Все права защищены.</span>
+      <div style="margin-top:8px;">
+        <a href="presentation.html" target="_blank">Презентация / Presentation</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Auth modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="authTitle">Вход</h2>
+        <button class="toggle-btn" id="authClose">✕</button>
+      </div>
+      <div class="form-group">
+        <label data-i18n="auth.username">Имя пользователя</label>
+        <input id="authUsername" autocomplete="username" />
+      </div>
+      <div class="form-group" id="emailGroup" style="display:none;">
+        <label data-i18n="auth.email">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="auth.password">Пароль</label>
+        <input id="authPassword" type="password" autocomplete="current-password" />
+      </div>
+      <div class="error-msg" id="authError"></div>
+      <div class="form-actions">
+        <button class="switch-link" id="authSwitch">Нет аккаунта? Зарегистрируйтесь</button>
+        <button class="btn ripple" id="authSubmit">Войти</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;" data-i18n="auth.creatorHint">Создатель сайта: логин creator / пароль Creator#2026</p>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
